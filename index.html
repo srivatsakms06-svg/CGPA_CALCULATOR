@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGPA &amp; Target GPA Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <h1>CGPA Calculator</h1>
+        <p class="subtitle">All-semester SGPA/CGPA tracker &amp; target CGPA planner</p>
+      </div>
+      <div class="scale-selector">
+        <label for="gradeScale">Grading Scale:</label>
+        <select id="gradeScale">
+          <option value="10">10.0 Scale (India / Standard)</option>
+          <option value="4">4.0 Scale (US / International)</option>
+        </select>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="all-sem" role="tab" aria-selected="true">
+        All-Semester Calculator
+      </button>
+      <button class="tab-btn" data-tab="target-cgpa" role="tab" aria-selected="false">
+        Required CGPA Planner
+      </button>
+    </nav>
+
+    <!-- TAB 1: ALL-SEMESTER CGPA CALCULATOR -->
+    <main id="all-sem" class="tab-panel active" role="tabpanel">
+      <section class="summary-grid">
+        <div class="stat-card primary">
+          <span class="stat-label">Overall CGPA</span>
+          <span class="stat-value" id="overallCgpa">0.00</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="cgpaProgress" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Credits</span>
+          <span class="stat-value" id="totalCredits">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Semesters</span>
+          <span class="stat-value" id="totalSemesters">0</span>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <button id="addSemesterBtn" class="btn btn-primary">+ Add Semester</button>
+        <div class="toolbar-right">
+          <button id="loadSampleBtn" class="btn btn-secondary">Load Sample</button>
+          <button id="resetAllBtn" class="btn btn-danger-outline">Reset</button>
+        </div>
+      </div>
+
+      <div id="semestersContainer" class="semesters-list"></div>
+    </main>
+
+    <!-- TAB 2: REQUIRED CGPA PLANNER -->
+    <main id="target-cgpa" class="tab-panel" role="tabpanel">
+      <div class="planner-layout">
+        <section class="card planner-inputs">
+          <div class="card-header">
+            <h2>Current Standing &amp; Goal</h2>
+            <button id="importFromCalcBtn" class="btn btn-sm btn-secondary" title="Use CGPA and credits from All-Semester Calculator">
+              Import from Calculator
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="currentCgpa">Current CGPA</label>
+              <input type="number" id="currentCgpa" step="0.01" min="0" max="10" placeholder="e.g. 7.85" />
+            </div>
+            <div class="form-group">
+              <label for="completedCredits">Completed Credits</label>
+              <input type="number" id="completedCredits" step="0.5" min="0" placeholder="e.g. 80" />
+            </div>
+            <div class="form-group">
+              <label for="remainingCredits">Remaining Credits</label>
+              <input type="number" id="remainingCredits" step="0.5" min="0.5" placeholder="e.g. 40" />
+            </div>
+            <div class="form-group">
+              <label for="targetCgpa">Target CGPA</label>
+              <input type="number" id="targetCgpa" step="0.01" min="0" max="10" placeholder="e.g. 8.50" />
+            </div>
+          </div>
+
+          <div class="quick-targets">
+            <span>Quick Targets:</span>
+            <div id="quickTargetBtns" class="chip-group"></div>
+          </div>
+        </section>
+
+        <section class="card planner-result">
+          <h2>Required Performance</h2>
+          <div id="targetResultBox" class="result-box empty">
+            <p class="result-hint">Enter your current CGPA, credits, and target CGPA to see what you need.</p>
+          </div>
+
+          <div class="scenario-section">
+            <h3>Outcome Scenarios</h3>
+            <p class="scenario-desc">Final CGPA you will graduate with based on your average GPA in remaining credits:</p>
+            <table class="scenario-table">
+              <thead>
+                <tr>
+                  <th>Remaining Avg GPA</th>
+                  <th>Final CGPA</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="scenarioTableBody">
+                <tr>
+                  <td colspan="3" class="muted">Enter credits above to view scenarios</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
